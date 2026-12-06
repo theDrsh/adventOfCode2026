@@ -1,5 +1,3 @@
-import collections
-
 color_map = ['r', 'o', 'y', 'g', 'b', 'v']
 def main():
     data = []
@@ -10,20 +8,25 @@ def main():
 def solve(data: list):
     result = int()
     data = data[0]
-    position = color_map.index('r')
-    distance = int()
-    for instruction in data:
-        target = color_map.index(instruction)
-        distance = target - position
-        if distance <= 0:
-            result += len(color_map) + distance
-        else:
-            result += distance
-        position = target
+    result = calculate_distances(data)
     print(result)
-    
 
-    
+def calculate_distances(instructions: list):
+    position = color_map.index('r')
+    result = int()
+    for instruction in instructions:
+        target = color_map.index(instruction)
+        result += calculate_distance(position, target)
+        position = color_map.index(instruction)
+    return result
+
+def calculate_distance(position, target):
+    distance = target - position
+    if distance <= 0:
+        result = len(color_map) + distance
+    else:
+        result = distance
+    return result
 
 
 if __name__ == "__main__":
